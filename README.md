@@ -24,9 +24,18 @@ Feel free to send pull requests to update this guide.
 
 ### Fixing lag with Trebuchet
 
-If the game lags in Crossover (especially with units selected or health bars shown), [Trebuchet](https://trebuchetapp.com) ([source](https://github.com/kyrios/TrebuchetApp)) is a free, open-source launcher that runs AOE2:DE through Crossover with performance fixes on Apple Silicon. It uses the Crossover/Steam setup above and doesn't modify your bottle. It also supports [CaptureAge](https://captureage.com). Requires macOS 26 or 27.
+Since the June 2026 game patch, AOE2:DE in Crossover slows down a lot when units are selected or health bars are shown. [Trebuchet](https://trebuchetapp.com) ([source](https://github.com/kyrios/TrebuchetApp)) is a free, open-source launcher that fixes this. It runs the game through Crossover on Apple Silicon and doesn't modify your bottle. It also supports [CaptureAge](https://captureage.com). Requires macOS 26 or 27.
 
-In our tests on an M1 Pro (macOS 26, same replay, compared to plain Crossover with DXVK): 8× the FPS paused with units selected, 7.3× while playing, +52% paused with nothing selected, and far fewer freezes of 150 ms or more.
+In our tests on an M1 Pro (macOS 26, same replay, FPS):
+
+| | This guide (DXVK) | Crossover with D3DMetal | Trebuchet |
+|---|---|---|---|
+| Paused, nothing selected | 79 | 73 | 95 |
+| Paused, 40 units selected | 10 | 8 | 92 |
+| Playing, nothing selected | 17 | 10 | 92 |
+| Playing, 40 units selected | 121 | 115 | 119 |
+
+With DXVK the game also froze for up to 1.3 s; with Trebuchet the longest frame was 91 ms. Crossover's own DXMT backend garbles the menu text; Trebuchet uses DXMT with that fixed.
 
 ## Without Crossover
 
